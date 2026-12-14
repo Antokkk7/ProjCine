@@ -1,0 +1,30 @@
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/.env.dev
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+
+###> symfony/web-profiler-bundle ###
+/var/profiler/
+
+###> Uploads / fichiers générés ###
+/public/uploads/
+/public/build/
+/node_modules/
+###< Uploads ###
+
+###> IDE / OS ###
+/.idea/
+/.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+###> Logs / cache divers ###
+*.log
+.phpunit.result.cache
+/.php-cs-fixer.cache
