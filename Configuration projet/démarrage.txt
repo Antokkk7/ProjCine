@@ -1,0 +1,16 @@
+sympfony composer install
+symfony console cache:clear
+
+ouvrir : mariadb/star-server.bat
+    si bd a dispawn : mysql-client.bat 
+        CREATE DATABASE dbcinema;
+        USE dbcinema;
+        exit
+
+# étrange mais sur les pc iut parfois c'est nécessaire
+php ../composer.phar require doctrine
+
+symfony server:start --port=8008
+
+symfony console dbal:run-sql "SELECT 1"
+# doit retourner 1
