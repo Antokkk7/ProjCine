@@ -21,6 +21,8 @@ class Film
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    // Fixe la limite min & max pour un titre (entre 3 et 25 caractères)
+    #[Assert\Length(min: 3, max: 25, minMessage: 'Le titre doit contenir au moins {{ limit }} caractères', maxMessage: 'Le titre ne peut pas dépasser {{ limit }} caractères',)]
     private ?string $titre = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -164,5 +166,16 @@ class Film
         $this->genre = $genre;
 
         return $this;
+    }
+
+    // avant un INSERT INTO et/ou avant un UPDATE
+    #[ORM\PrePersist]
+    #[ORM\PreUpdate]
+    public function computeSlug(): void
+    {
+        if ($this->titre !== null) {
+            $slugification = new Slugify();
+            $this->slug = $slugification->slugify($this->titre);
+        }
     }
 }
