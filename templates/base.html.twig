@@ -22,7 +22,7 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item"> <a class="nav-link" href="#">Liste des Films</a> </li>
-                        <li class="nav-item"> <a class="nav-link" href="#">Liste des Acteurs</a> </li>
+                        <li class="nav-item"> <a class="nav-link" href="{{ path('app_acteur_index') }}">Liste des Acteurs</a> </li>
                         <li class="nav-item"> <a class="nav-link" href="#">Liste des Genres</a> </li>
                     </ul>
                 </div>
@@ -30,7 +30,20 @@
         </nav>
         {# Contenu principal avec espacement Bootstrap #}
         <main class="flex-grow-1 bg-white">
-            <div class="py-4"> {% block body %}{% endblock %} </div>
+            <div class="py-4">
+                <div class="container">
+                    {% for label, messages in app.flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+
+                {% block body %}{% endblock %}
+            </div>
         </main>
         {# Footer Bootstrap simplifié #}
         <footer class="bg-dark text-white py-2 mt-auto">
