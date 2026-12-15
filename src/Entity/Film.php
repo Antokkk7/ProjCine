@@ -8,7 +8,11 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+use Symfony\Component\Validator\Constraints as Assert;
+use Cocur\Slugify\Slugify;
+
 #[ORM\Entity(repositoryClass: FilmRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Film
 {
     #[ORM\Id]

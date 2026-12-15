@@ -8,7 +8,10 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+use Symfony\Component\Validator\Constraints as Assert;
+
 #[ORM\Entity(repositoryClass: ActeurRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Acteur
 {
     #[ORM\Id]
@@ -22,7 +25,12 @@ class Acteur
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $prenom = null;
 
+    // Param par défaut
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    // moins 16 ans donc on retourne un message
+    #[Assert\LessThanOrEqual('-16 years', message: "L'acteur doit avoir au moins 16 ans")]
+    // plus de 75 ans donc on retourne aussi un message
+    #[Assert\GreaterThan('-76 years', message: "L'acteur doit avoir au plus 75 ans")]
     private ?\DateTime $dateNaissance = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -177,5 +185,21 @@ class Acteur
         }
 
         return $this;
+    }
+
+    // avant le INSERT INTO pour récup les inforomations horaires
+    #[ORM\PrePersist]
+    public function onPrePersist(): void
+    {
+        $maintenant = new \DateTimeImmutable();
+        $this->createdAt = $maintenant;
+        $this->updatedAt = $maintenant;
+    }
+
+    // avant chaque UPDATE pour mettre à jours les informations horaires
+    #[ORM\PreUpdate]
+    public function onPreUpdate(): void
+    {
+        $this->updatedAt = new \DateTimeImmutable();
     }
 }

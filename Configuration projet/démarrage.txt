@@ -1,4 +1,4 @@
-sympfony composer install
+symfony composer install
 symfony console cache:clear
 
 ouvrir : mariadb/star-server.bat
