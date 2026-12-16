@@ -1,13 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Acteur{% endblock %}
+{% block title %}Modifier {{ acteur.nom }}{% endblock %}
 
 {% block body %}
-    <h1>Edit Acteur</h1>
+<div class="container">
+    <h1>Modifier l'Acteur</h1>
 
-    {{ include('acteur/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_acteur_index') }}">back to list</a>
+    {{ include('acteur/_form.html.twig', {'button_label': 'Enregistrer'}) }}
 
     {{ include('acteur/_delete_form.html.twig') }}
+
+    <a href="{{ path('app_acteur_show', {'id': acteur.id}) }}" class="btn btn-secondary mt-3">Retour au détail</a>
+    <a href="{{ path('app_acteur_index') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+</div>
 {% endblock %}

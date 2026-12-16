@@ -1,11 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Acteur{% endblock %}
+{% block title %}Nouvel acteur{% endblock %}
 
 {% block body %}
-    <h1>Create new Acteur</h1>
+<div class="container">
+    <h1>Créer un nouvel Acteur</h1>
 
-    {{ include('acteur/_form.html.twig') }}
+    {{ include('acteur/_form.html.twig', {'button_label': 'Sauver'}) }}
 
-    <a href="{{ path('app_acteur_index') }}">back to list</a>
+    <a href="{{ path('app_acteur_index') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+</div>
 {% endblock %}
