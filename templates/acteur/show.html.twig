@@ -45,7 +45,7 @@
                                 <img src="{{ film.affiche }}" alt="{{ film.titre }}" width="40" class="rounded">
                             {% endif %}
                         </td>
-                        <td>{{ film.titre }}</td>
+                        <td><a href="{{ path('app_film_show_slug', {'slug': film.slug}) }}">{{ film.titre }}</a></td>
                         <td>{{ film.dateSortie ? film.dateSortie|date('d/m/Y') : '' }}</td>
                     </tr>
                 {% endfor %}

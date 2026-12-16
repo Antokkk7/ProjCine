@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ film.titre }}{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1>{{ film.titre }}</h1>
+
+    <div class="row">
+        <div class="col-md-3 text-center mb-3">
+            {% if film.affiche %}
+                <img src="{{ film.affiche }}" alt="{{ film.titre }}" class="img-fluid rounded shadow-sm">
+            {% endif %}
+        </div>
+        <div class="col-md-9">
+            <table class="table table-striped">
+                <tbody>
+                    <tr><th>Titre</th><td>{{ film.titre }}</td></tr>
+                    <tr><th>Réalisateur</th><td>{{ film.realisateur }}</td></tr>
+                    <tr><th>Date de sortie</th><td>{{ film.dateSortie ? film.dateSortie|date('d/m/Y') : '' }}</td></tr>
+                    <tr><th>Genre</th><td>{{ film.genre.nom }}</td></tr>
+                    <tr><th>Slug</th><td>{{ film.slug }}</td></tr>
+                    <tr><th>Synopsis</th><td>{{ film.synopsis }}</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h2 class="mt-4">Acteurs du film</h2>
+    {% if film.acteurs is not empty %}
+        <table class="table table-sm align-middle">
+            <thead>
+                <tr><th>Photo</th><th>Nom</th><th>Prénom</th><th>Nationalité</th></tr>
+            </thead>
+            <tbody>
+                {% for acteur in film.acteurs %}
+                    <tr>
+                        <td>
+                            {% if acteur.photo %}
+                                <img src="{{ acteur.photo }}" alt="{{ acteur.nom }}" width="40" height="40" class="rounded-circle">
+                            {% endif %}
+                        </td>
+                        <td><a href="{{ path('app_acteur_show', {'id': acteur.id}) }}">{{ acteur.nom }}</a></td>
+                        <td>{{ acteur.prenom }}</td>
+                        <td>{{ acteur.nationalite }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-muted">Aucun acteur associé</p>
+    {% endif %}
+
+    <a href="{{ path('app_film_edit', {'id': film.id}) }}" class="btn btn-primary">Modifier</a>
+    <a href="{{ path('app_film_index') }}" class="btn btn-secondary">Retour à la liste</a>
+</div>
+{% endblock %}
